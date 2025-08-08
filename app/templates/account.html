@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}Личный кабинет — Limbo{% endblock %}
+{% block content %}
+<h2>Личный кабинет</h2>
+<p class="muted">План: <strong>{{ user.plan }}</strong></p>
+<form id="plan-form" class="card">
+  <label>Сменить план
+    <select name="new_plan">
+      <option value="free" {{ "selected" if user.plan=="free" else "" }}>Free</option>
+      <option value="pro"  {{ "selected" if user.plan=="pro"  else "" }}>PRO</option>
+    </select>
+  </label>
+  <button class="btn">Обновить</button>
+</form>
+<h3 style="margin-top:24px">Понравившиеся места</h3>
+<div class="features">
+  <div class="grid-3">
+    {% for p in liked %}
+      <div class="card">
+        <img src="{{ p.image_path }}" alt="" style="width:100%;height:160px;object-fit:cover;border-radius:10px;margin-bottom:8px">
+        <strong>{{ p.title }}</strong><br>
+        <span class="muted">{{ p.city }}</span>
+      </div>
+    {% else %}
+      <p class="muted">Пока пусто</p>
+    {% endfor %}
+  </div>
+</div>
+<script>
+document.getElementById('plan-form')?.addEventListener('submit', async (e)=>{
+  e.preventDefault();
+  const fd = new FormData(e.target);
+  const r = await fetch('/account/plan', {method:'POST', body: fd});
+  const j = await r.json();
+  if(j.ok){ location.reload() } else { alert('Не получилось') }
+});
+</script>
+{% endblock %}

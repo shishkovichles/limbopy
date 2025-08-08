@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Регистрация — Limbo{% endblock %}
+{% block content %}
+<h2>Регистрация</h2>
+<form id="reg-form" class="card">
+  <label>Email <input type="email" name="email" required></label>
+  <label>Пароль <input type="password" name="password" required></label>
+  <button class="btn">Создать аккаунт</button>
+</form>
+<p class="muted">Есть аккаунт? <a href="/login">Войти</a></p>
+<script>
+document.getElementById('reg-form').addEventListener('submit', async (e)=>{
+  e.preventDefault();
+  const r = await fetch('/register',{method:'POST', body:new FormData(e.target)});
+  const j = await r.json();
+  if(j.ok){ location.href='/account' } else { alert(j.error||'Ошибка') }
+});
+</script>
+{% endblock %}

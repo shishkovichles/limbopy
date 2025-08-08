@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Свайпы — Limbo{% endblock %}
+{% block content %}
+<h2>Свайпы</h2>
+<div id="card-container">
+  <div class="swipe-card hidden" id="card">
+    <img src="" alt="Фото места" id="card-image" draggable="false">
+    <div class="badge like" id="badge-like">LIKE</div>
+    <div class="badge nope" id="badge-nope">NOPE</div>
+    <div class="card-body">
+      <h2 id="card-title">Загрузка...</h2>
+      <p class="muted" id="card-city"></p>
+      <p id="card-desc"></p>
+      <div class="map-links" id="card-maps"></div>
+    </div>
+    <div class="actions">
+      <button id="dislike" class="btn-outline">👎 Пропустить</button>
+      <button id="like" class="btn">❤️ Выбрать</button>
+    </div>
+  </div>
+  <div class="empty hidden" id="no-more">🥲 Мест больше нет</div>
+</div>
+{% endblock %}

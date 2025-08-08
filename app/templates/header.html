@@ -1,0 +1,41 @@
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="logo" href="/">
+      <img src="{{ url_for('static', path='assets/logo.png') }}" class="logo-img" alt="Limbo">
+      <span style="margin-left:10px;font-weight:800;">Limbo</span>
+    </a>
+    <button class="burger" id="burger" aria-label="Открыть меню" aria-expanded="false"><span></span><span></span><span></span></button>
+    <nav class="nav" id="mainnav">
+      <a class="nav-link" href="/swipe">Свайпать</a>
+      <a class="nav-link" href="/add">Добавить место</a>
+      <a class="nav-link" href="/pricing">Подписка</a>
+      <a class="nav-link" href="/faq">FAQ</a>
+      {% if user %}
+        <a class="nav-link" href="/account">Кабинет</a>
+        <span class="user-pill">{{ user.email }} ({{ user.plan }})</span>
+        <a class="btn-outline" href="#" onclick="logout()">Выйти</a>
+      {% else %}
+        <a class="btn" href="/register">Регистрация</a>
+        <a class="btn-outline" href="/login">Вход</a>
+      {% endif %}
+      <span class="nav-underline" aria-hidden="true"></span>
+    </nav>
+  </div>
+</header>
+<div class="mobile-menu" id="mobileMenu">
+  <div class="sheet">
+    <button class="close-btn" id="mobileClose" aria-label="Закрыть">×</button>
+    <a class="link" href="/swipe">Свайпать</a>
+    <a class="link" href="/add">Добавить место</a>
+    <a class="link" href="/pricing">Подписка</a>
+    <a class="link" href="/faq">FAQ</a>
+    {% if user %}
+      <a class="link" href="/account">Кабинет</a>
+      <div class="user-info">{{ user.email }} ({{ user.plan }})</div>
+      <button class="logout" onclick="logout()">Выйти</button>
+    {% else %}
+      <a class="link" href="/register">Регистрация</a>
+      <a class="link" href="/login">Вход</a>
+    {% endif %}
+  </div>
+</div>

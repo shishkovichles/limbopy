@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Подписка — Limbo{% endblock %}
+{% block content %}
+<h2>Подписка</h2>
+<div class="plans">
+  <div class="plan card">
+    <h3>Free</h3>
+    <ul>
+      <li>Свайпы</li>
+      <li>Базовые рекомендации</li>
+    </ul>
+    <form action="/account/plan" method="post">
+      <input type="hidden" name="new_plan" value="free">
+      <button class="btn-outline">Остаться на Free</button>
+    </form>
+  </div>
+  <div class="plan card highlight">
+    <h3>PRO</h3>
+    <ul>
+      <li>Фильтры и подборки</li>
+      <li>Без рекламы</li>
+      <li>149 рублей в месяц</li>
+    </ul>
+    <form action="/account/plan" method="post">
+      <input type="hidden" name="new_plan" value="pro">
+      <button class="btn">Перейти на PRO</button>
+    </form>
+  </div>
+</div>
+{% endblock %}
